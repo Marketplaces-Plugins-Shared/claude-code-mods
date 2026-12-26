@@ -1,7 +1,7 @@
 import type { Register } from 'claude-code'
 
 // The last line of a reply, when it is one `line to type` and nothing else.
-const NEXT_STEP = /(?:^|\n)\s*`([^`\n]{1,200})`\s*$/
+const NEXT_STEP = /(?:^|\n)\s*`([^`\n]*\S[^`\n]*)`\s*$/
 
 export const register: Register = on => {
   let nextStep: string | undefined
@@ -11,8 +11,14 @@ export const register: Register = on => {
     return next(e)
   })
 
+  // /clear, /resume and /fork open another chat in the same process.
+  on('classic.SessionStart', { source: ['clear', 'resume', 'fork'] }, ($, e, next) => {
+    nextStep = undefined
+    return next(e)
+  })
+
   on('turn.complete', ($, e, next) => {
-    if (e.agentId === undefined && e.reason === 'answer') nextStep = NEXT_STEP.exec(e.answer)?.[1]
+    if (e.agentId === undefined && e.reason === 'answer' && !e.isAborted) nextStep = NEXT_STEP.exec(e.answer)?.[1]
     return next(e)
   })
 
@@ -27,7 +33,7 @@ export const register: Register = on => {
   // The box takes a suggestion only once the turn is over.
   on('session.state', async ($, e, next) => {
     const result = await next(e)
-    if (e.status === 'idle' && nextStep !== undefined) void $.prompt.suggest({ text: nextStep })
+    if (e.status === 'idle' && nextStep !== undefined) void $.prompt.suggest({ text: nextStep }).catch(() => undefined)
     return result
   })
 }
