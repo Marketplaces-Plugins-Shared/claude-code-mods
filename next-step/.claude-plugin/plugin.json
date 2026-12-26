@@ -1,0 +1,9 @@
+{
+  "name": "next-step",
+  "version": "1.0.0",
+  "description": "Shows the next step that ends Claude's reply as the gray suggestion in the prompt box, so Tab takes it",
+  "author": {
+    "name": "Nick Sonnenberg"
+  },
+  "license": "MIT"
+}
