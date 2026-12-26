@@ -29,6 +29,11 @@
       "name": "codex-mods",
       "source": "./codex-mods",
       "description": "Codex adapters for recording safeguards, file collisions, goals, session usage, and handoff. No native screen masking or keep-warm."
+    },
+    {
+      "name": "next-step",
+      "source": "./next-step",
+      "description": "Shows the next step that ends Claude's reply as the gray suggestion in the prompt box, so Tab takes it"
     }
   ]
 }

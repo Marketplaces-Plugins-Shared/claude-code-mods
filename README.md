@@ -115,6 +115,19 @@ When you run several chats in one project, two of them can end up changing the s
 
 `/guard` shows what it sees, `/guard off` turns it off, and `/guard window 60` changes the 30-minute window. Each chat keeps a small list of the files it changed, and nothing is added to Claude's prompt.
 
+## Next Step
+
+This mod is ours, not Nate Herk's. Claude Code guesses your next prompt and shows it in gray. When Claude's reply ends with a line that holds only `` `text to type` ``, this mod shows that exact text instead. Press Tab to take it.
+
+It has no commands and stores nothing. It sends no model request, and it skips Claude Code's own guess when the reply has a next step. Other replies keep the normal guess. It works best with a `CLAUDE.md` rule such as: "One clear next step left? End with a short line the user can type."
+
+Install it from this fork:
+
+```bash
+claude plugin marketplace add Marketplaces-Plugins-Shared/claude-code-mods
+claude plugin install next-step@nateherk-mods-codex
+```
+
 ## Where the data lives
 
 Everything stays on your machine, under `~/.claude/mods-data/`: Cache Keeper's session heartbeats and saved handoffs, the recording flag and config, each chat's goal plan, and Collision Guard's file lists. The mods make no network calls of their own. Cache Keeper's keep-warm pings are small model requests, sent only while `/keepwarm` is on.
