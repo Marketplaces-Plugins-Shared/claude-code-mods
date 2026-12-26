@@ -1,7 +1,7 @@
 import type { Register } from 'claude-code'
 
 // The last line of a reply, when it is one `line to type` and nothing else.
-const NEXT_STEP = /(?:^|\n)\s*`([^`\n]*\S[^`\n]*)`\s*$/
+const NEXT_STEP = /(?:^|\n)[ \t]*`([ \t]*[^`\s][^`\n]*)`\s*$/
 
 export const register: Register = on => {
   let nextStep: string | undefined

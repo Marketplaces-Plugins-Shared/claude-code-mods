@@ -7,6 +7,10 @@ for (const [answer, wanted] of [
   ['Done. I changed `a.py`.', []],
   ['Pick `a`\nor `b`', []],
   ['Done.\n\n`  `', []],
+  ['Run this:\n\n```\nnpm test\n```', []],
+  ['Run this:\n\n```\nnpm test\n```\n', []],
+  ['Done.\n\n`a`b`', []],
+  ['Done.\n\n``a``', []],
   [`Done.\n\n\`${'x'.repeat(300)}\``, ['x'.repeat(300)]],
 ] as const) {
   test(`idle after ${JSON.stringify(answer)}`, async ($, on) => {
