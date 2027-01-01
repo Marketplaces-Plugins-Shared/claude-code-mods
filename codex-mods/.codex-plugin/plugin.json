@@ -1,6 +1,6 @@
 {
   "name": "codex-mods",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Codex adapters for recording safeguards, file collisions, goals, session usage, and handoff. No native screen masking or keep-warm.",
   "license": "MIT",
   "skills": "./skills/",
