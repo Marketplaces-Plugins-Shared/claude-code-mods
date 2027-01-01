@@ -5,6 +5,7 @@
         "hooks": [
           {
             "type": "command",
+            "statusMessage": "Codex Mods — Load session safeguards",
             "command": "python3 \"${PLUGIN_ROOT}/scripts/mods.py\" hook",
             "timeout": 10
           }
@@ -16,6 +17,7 @@
         "hooks": [
           {
             "type": "command",
+            "statusMessage": "Codex Mods — Refresh recording guidance for the prompt",
             "command": "python3 \"${PLUGIN_ROOT}/scripts/mods.py\" hook",
             "timeout": 10
           }
@@ -27,6 +29,7 @@
         "hooks": [
           {
             "type": "command",
+            "statusMessage": "Codex Mods — Release session file claims",
             "command": "python3 \"${PLUGIN_ROOT}/scripts/mods.py\" hook",
             "timeout": 3
           }
@@ -38,6 +41,7 @@
         "hooks": [
           {
             "type": "command",
+            "statusMessage": "Codex Mods — Check private files and edit conflicts",
             "command": "python3 \"${PLUGIN_ROOT}/scripts/mods.py\" hook",
             "timeout": 10
           }
@@ -50,6 +54,7 @@
         "hooks": [
           {
             "type": "command",
+            "statusMessage": "Codex Mods — Update file claims after edits",
             "command": "python3 \"${PLUGIN_ROOT}/scripts/mods.py\" hook",
             "timeout": 10
           }
